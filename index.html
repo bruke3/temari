@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temari · Learn & Quiz for Grade 9</title>
+  <meta name="description" content="Fun quizzes, flashcards and explanations for Ethiopian Grade 9 students, across Maths, Sciences, Social Studies, English and IT." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Apply the saved theme before first paint to avoid a flash
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem("temari-g9-v1") || "{}");
+        var t = s.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = "light"; }
+    })();
+  </script>
+</head>
+<body>
+  <div class="flag-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <button class="brand" data-action="home" aria-label="Temari home">
+      <span class="brand-mark">ተ</span>
+      <span class="brand-text">Temari<small>ተማሪ</small></span>
+    </button>
+
+    <nav class="grades" aria-label="Grade">
+      <span class="grade-pill active" title="Grade 9">G9</span>
+      <span class="grade-pill soon" title="Coming soon">G10</span>
+      <span class="grade-pill soon" title="Coming soon">G11</span>
+      <span class="grade-pill soon" title="Coming soon">G12</span>
+    </nav>
+
+    <div class="top-actions">
+      <div class="xp-chip" id="xpChip" title="Your level and XP"></div>
+      <button class="icon-btn" data-action="sound" id="soundBtn" aria-label="Toggle sound">🔊</button>
+      <button class="icon-btn" data-action="theme" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main id="app" class="container" tabindex="-1"></main>
+
+  <footer class="footer">
+    Made for Ethiopian Grade 9 students · Questions follow the new curriculum topics · Progress is saved on this device only
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="modal" class="modal" hidden></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- Question banks (add more subjects/grades here), then the app -->
+  <script src="data/science.js"></script>
+  <script src="data/social.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
